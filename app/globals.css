@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@layer base {
+    :root {
+        --background: 222 47% 4%; /* Darker nearly black */
+        --foreground: 213 31% 91%;
+        
+        --card: 222 47% 6%;
+        --card-foreground: 213 31% 91%;
+        
+        --popover: 222 47% 4%;
+        --popover-foreground: 213 31% 91%;
+        
+        --primary: 217.2 91.2% 59.8%;
+        --primary-foreground: 222.2 47.4% 11.2%;
+        
+        --secondary: 217.2 32.6% 17.5%;
+        --secondary-foreground: 210 40% 98%;
+        
+        --muted: 217.2 32.6% 17.5%;
+        --muted-foreground: 215 20.2% 65.1%;
+        
+        --accent: 217.2 32.6% 17.5%;
+        --accent-foreground: 210 40% 98%;
+        
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+        
+        --border: 217.2 32.6% 17.5%;
+        --input: 217.2 32.6% 17.5%;
+        --ring: 224.3 76.3% 48%;
+        
+        --radius: 0.75rem;
+    }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer utilities {
+    .glass-panel {
+        @apply bg-[#0B1120]/60 backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+    }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    .dev-card {
+        @apply relative overflow-hidden bg-slate-900/40 border border-slate-800 hover:border-blue-500/50 transition-all duration-300 rounded-xl;
+    }
+
+    .dev-input {
+        @apply flex w-full rounded-lg border border-slate-800 bg-slate-950/50 px-4 py-3 text-sm text-slate-100 ring-offset-slate-950 placeholder:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all;
+    }
+
+    .dev-button {
+        @apply rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.98];
+    }
+
+    .tech-border {
+        @apply border border-white/5 hover:border-blue-500/30 transition-colors duration-300;
+    }
+
+    .glow-text {
+        text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .grid-bg {
+        background-size: 40px 40px;
+        background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    @apply bg-[#020617] text-slate-200 selection:bg-blue-500/30 font-sans antialiased;
+}
+
+.container-max {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
 }
